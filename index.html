@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petualangan Mengenal Rasulullah Pada Masa Remaja</title>
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --primary-light: #4caf50;
+      --accent-gold: #fbc02d;
+      --bg-cream: #fffde7;
+      --card-bg: #ffffff;
+      --text-dark: #1b5e20;
+      --text-body: #333333;
+      --shadow: 0 8px 16px rgba(0,0,0,0.15);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Container Laptop/HP */
+    #app-container {
+      width: 100%;
+      max-width: 900px;
+      min-height: 100vh;
+      background: #f9fbe7;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    /* Header Navigasi */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom-left-radius: var(--radius);
+      border-bottom-right-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    header h1 { font-family: 'Fredoka One', cursive; font-size: 1.4rem; color: var(--accent-gold); text-shadow: 1px 1px #000; }
+    .header-btns { display: flex; gap: 10px; align-items: center; }
+    .btn-icon { background: white; color: var(--primary); border: none; padding: 10px 14px; border-radius: 50px; font-weight: bold; cursor: pointer; font-size: 1rem; transition: 0.2s; }
+    .btn-icon:hover { transform: scale(1.1); }
+
+    /* Halaman & Layar */
+    .screen { display: none; padding: 20px; flex: 1; animation: fadeIn 0.4s ease-in-out; }
+    .screen.active { display: flex; flex-direction: column; align-items: center; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card Box */
+    .card {
+      background: var(--card-bg);
+      border: 3px solid var(--accent-gold);
+      border-radius: var(--radius);
+      padding: 25px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Tombol Utama */
+    .btn-main {
+      background: linear-gradient(180deg, var(--accent-gold), #f57f17);
+      color: #000;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.3rem;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #bc5100;
+      transition: 0.1s;
+      margin: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-main:active { transform: translateY(4px); box-shadow: 0 2px 0 #bc5100; }
+    .btn-secondary { background: var(--primary); color: white; box-shadow: 0 6px 0 #1b5e20; }
+    .btn-secondary:active { box-shadow: 0 2px 0 #1b5e20; }
+
+    /* Form Input */
+    input[type="text"], select {
+      width: 80%;
+      padding: 12px;
+      font-size: 1.1rem;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      margin: 10px 0;
+      text-align: center;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Grid Menu Utama */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      width: 100%;
+      margin-top: 15px;
+    }
+    .menu-item {
+      background: white;
+      border: 3px solid var(--primary-light);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: var(--shadow);
+    }
+    .menu-item:hover { transform: translateY(-5px); border-color: var(--accent-gold); background: #f1f8e9; }
+    .menu-item i { font-size: 2.5rem; color: var(--primary); margin-bottom: 10px; }
+    .menu-item h3 { font-family: 'Fredoka One', cursive; color: var(--text-dark); }
+
+    /* Layout Games & Quiz */
+    .option-btn {
+      width: 100%;
+      background: #e8f5e9;
+      border: 2px solid var(--primary-light);
+      padding: 14px;
+      margin: 8px 0;
+      border-radius: 15px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.2s;
+    }
+    .option-btn:hover { background: #c8e6c9; }
+    .option-btn.correct { background: #a5d6a7 !important; border-color: #2e7d32; }
+    .option-btn.wrong { background: #ef9a9a !important; border-color: #c62828; }
+
+    /* Modal Pop-up Feedback */
+    .modal {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6); z-index: 100; justify-content: center; align-items: center;
+    }
+    .modal-content {
+      background: white; padding: 30px; border-radius: var(--radius); max-width: 450px;
+      width: 90%; text-align: center; border: 4px solid var(--accent-gold);
+    }
+
+    /* Tabel Rekap Guru */
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: center; font-size: 0.9rem; }
+    th { background: var(--primary); color: white; }
+
+    /* Responsif HP */
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.1rem; }
+      .btn-main { font-size: 1.1rem; padding: 10px 20px; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="app-container">
+  <!-- Header App -->
+  <header>
+    <h1><i class="fa-solid fa-mosque"></i> JAZIRAH REMAJA</h1>
+    <div class="header-btns">
+      <button class="btn-icon" onclick="toggleAudio()"><i id="audio-icon" class="fa-solid fa-volume-high"></i></button>
+      <button class="btn-icon" onclick="showScreen('screen-menu')" id="nav-home" style="display:none;"><i class="fa-solid fa-house"></i></button>
+    </div>
+  </header>
+
+  <!-- 1. HALAMAN PEMBUKA -->
+  <div id="screen-welcome" class="screen active">
+    <div class="card">
+      <h2 style="font-family:'Fredoka One'; color: var(--primary); font-size: 1.8rem;">PETUALANGAN MENGENAL RASULULLAH PADA MASA REMAJA</h2>
+      <p style="margin: 10px 0; color: #555;">Media Pembelajaran Interaktif PAI Kelas 3 SD</p>
+      
+      <!-- Ilustrasi Kartun Islami -->
+      <div style="margin: 20px 0;">
+        <svg width="180" height="150" viewBox="0 0 200 160">
+          <rect x="10" y="80" width="180" height="70" fill="#a5d6a7" rx="10"/>
+          <path d="M 40 80 Q 70 30 100 80 Q 130 30 160 80 Z" fill="#81c784"/>
+          <circle cx="100" cy="50" r="25" fill="#fbc02d"/>
+          <path d="M 85 50 L 100 20 L 115 50 Z" fill="#f57f17"/>
+          <circle cx="50" cy="110" r="12" fill="#fff"/>
+          <circle cx="150" cy="110" r="12" fill="#fff"/>
+        </svg>
+      </div>
+
+      <div style="margin: 15px 0;">
+        <label style="font-weight: bold; display: block; margin-bottom: 5px;">Masukkan Nama Kamu:</label>
+        <input type="text" id="student-name" placeholder="Nama Lengkap...">
+        <label style="font-weight: bold; display: block; margin-top: 10px; margin-bottom: 5px;">Pilih Kelas:</label>
+        <select id="student-class">
+          <option value="3-A">Kelas 3 A</option>
+          <option value="3-B">Kelas 3 B</option>
+          <option value="3-C">Kelas 3 C</option>
+        </select>
+      </div>
+
+      <button class="btn-main" onclick="startLearning()"><i class="fa-solid fa-play"></i> MULAI BELAJAR</button>
+    </div>
+  </div>
+
+  <!-- 2. MENU UTAMA -->
+  <div id="screen-menu" class="screen">
+    <div class="card" style="padding: 15px;">
+      <h2 id="welcome-user" style="color: var(--primary);">Selamat Datang, Sahabat Cilik!</h2>
+      <p>Pilih menu petualanganmu di bawah ini:</p>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-item" onclick="showScreen('screen-guide')">
+        <i class="fa-solid fa-circle-info"></i>
+        <h3>Petunjuk</h3>
+      </div>
+      <div class="menu-item" onclick="showScreen('screen-objective')">
+        <i class="fa-solid fa-bullseye"></i>
+        <h3>Tujuan Belajar</h3>
+      </div>
+      <div class="menu-item" onclick="showScreen('screen-material')">
+        <i class="fa-solid fa-book-quran"></i>
+        <h3>Materi Pembelajaran</h3>
+      </div>
+      <div class="menu-item" onclick="openGoogleDocs()">
+        <i class="fa-solid fa-file-lines"></i>
+        <h3>Baca Materi Lengkap</h3>
+      </div>
+      <div class="menu-item" onclick="showScreen('screen-games')">
+        <i class="fa-solid fa-gamepad"></i>
+        <h3>Permainan Edukatif</h3>
+      </div>
+      <div class="menu-item" onclick="startQuiz()">
+        <i class="fa-solid fa-pen-to-square"></i>
+        <h3>Kuis Interaktif</h3>
+      </div>
+      <div class="menu-item" onclick="showScreen('screen-teacher')">
+        <i class="fa-solid fa-user-tie"></i>
+        <h3>Fitur Guru</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- PETUNJUK -->
+  <div id="screen-guide" class="screen">
+    <div class="card">
+      <h2 style="color: var(--primary);"><i class="fa-solid fa-compass"></i> Petunjuk Penggunaan</h2>
+      <ul style="text-align: left; margin: 20px 0; line-height: 1.8; padding-left: 20px;">
+        <li>Isi Nama dan Kelas di halaman awal.</li>
+        <li>Pelajari materi cerita Rasulullah pada menu <b>Materi Pembelajaran</b>.</li>
+        <li>Mainkan 5 <b>Permainan Edukatif</b> untuk mengasah pemahamanmu.</li>
+        <li>Kerjakan <b>Kuis Interaktif</b> untuk mendapatkan nilai evaluasi.</li>
+        <li>Nilaimu akan otomatis tersimpan dan dikirimkan ke guru.</li>
+      </ul>
+      <button class="btn-main btn-secondary" onclick="showScreen('screen-menu')">Kembali ke Menu</button>
+    </div>
+  </div>
+
+  <!-- TUJUAN PEMBELAJARAN -->
+  <div id="screen-objective" class="screen">
+    <div class="card">
+      <h2 style="color: var(--primary);"><i class="fa-solid fa-star"></i> Capaian & Tujuan Pembelajaran</h2>
+      <div style="text-align: left; margin: 20px 0; line-height: 1.8;">
+        <p><b>Capaian Pembelajaran:</b><br>Peserta didik mampu memahami kisah sejarah keteladanan Nabi Muhammad SAW pada masa remaja.</p>
+        <br>
+        <p><b>Tujuan Pembelajaran:</b></p>
+        <ol style="padding-left: 20px;">
+          <li>Menjelaskan masa kecil & remaja Nabi Muhammad SAW bersama pamannya Abu Thalib.</li>
+          <li>Menceritakan pengalaman Nabi menggembala kambing dan berdagang ke Negeri Syam.</li>
+          <li>Meneladani sifat jujur (*Siddiq*) dan dapat dipercaya (*Amanah*) dalam kehidupan sehari-hari.</li>
+        </ol>
+      </div>
+      <button class="btn-main btn-secondary" onclick="showScreen('screen-menu')">Kembali ke Menu</button>
+    </div>
+  </div>
+
+  <!-- 3. MATERI PEMBELAJARAN -->
+  <div id="screen-material" class="screen">
+    <div class="card">
+      <h2 id="mat-title" style="color: var(--primary);">Materi</h2>
+      <div id="mat-content" style="margin: 20px 0; text-align: left; line-height: 1.7;"></div>
+      
+      <div id="mat-reflection" style="background: #e8f5e9; padding: 15px; border-radius: 12px; margin-bottom: 20px; font-weight: bold; color: var(--text-dark);"></div>
+
+      <div style="display: flex; justify-content: space-between;">
+        <button class="btn-main btn-secondary" onclick="prevMaterial()"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+        <button class="btn-main" onclick="nextMaterial()">Lanjut <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PERMAINAN EDUKATIF (MENU GAME) -->
+  <div id="screen-games" class="screen">
+    <div class="card">
+      <h2 style="color: var(--primary);"><i class="fa-solid fa-dice"></i> Pilih Permainan Edukatif</h2>
+      <div class="menu-grid">
+        <div class="menu-item" onclick="startWordGame()">
+          <h3>Game 1: Susun Kata</h3>
+          <p>Susun huruf sifat mulia Rasulullah!</p>
+        </div>
+        <div class="menu-item" onclick="startTrueFalseGame()">
+          <h3>Game 2: Benar / Salah</h3>
+          <p>Uji pengetahuan sejarahmu!</p>
+        </div>
+      </div>
+      <button class="btn-main btn-secondary" onclick="showScreen('screen-menu')" style="margin-top: 20px;">Kembali ke Menu</button>
+    </div>
+  </div>
+
+  <!-- GAME SUSUN KATA -->
+  <div id="screen-game-word" class="screen">
+    <div class="card">
+      <h2><i class="fa-solid fa-puzzle-piece"></i> GAME: SUSUN KATA</h2>
+      <p id="word-hint" style="margin: 15px 0; font-weight: bold;"></p>
+      <div id="word-scrambled" style="font-size: 2rem; letter-spacing: 5px; color: var(--primary); font-weight: bold; margin: 15px 0;"></div>
+      <input type="text" id="word-input" placeholder="Ketik jawaban di sini..." style="text-transform: uppercase;">
+      <br>
+      <button class="btn-main" onclick="checkWordGame()">Jawab</button>
+      <button class="btn-main btn-secondary" onclick="showScreen('screen-games')">Keluar</button>
+    </div>
+  </div>
+
+  <!-- GAME BENAR SAKAH -->
+  <div id="screen-game-tf" class="screen">
+    <div class="card">
+      <h2><i class="fa-solid fa-check-double"></i> GAME: BENAR ATAU SALAH</h2>
+      <p id="tf-statement" style="font-size: 1.2rem; margin: 25px 0; font-weight: 600;"></p>
+      <button class="btn-main" style="background: #4caf50;" onclick="checkTFGame(true)"><i class="fa-solid fa-check"></i> BENAR</button>
+      <button class="btn-main" style="background: #f44336; box-shadow: 0 6px 0 #b71c1c;" onclick="checkTFGame(false)"><i class="fa-solid fa-xmark"></i> SALAH</button>
+    </div>
+  </div>
+
+  <!-- 5. KUIS INTERAKTIF -->
+  <div id="screen-quiz" class="screen">
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+        <span id="quiz-progress" style="font-weight: bold; color: var(--primary);">Soal 1 / 10</span>
+        <span id="quiz-score-live" style="font-weight: bold; color: var(--accent-gold);">Skor: 0</span>
+      </div>
+      <h3 id="quiz-question" style="text-align: left; margin-bottom: 20px;">Pertanyaan Kuis...</h3>
+      <div id="quiz-options"></div>
+    </div>
+  </div>
+
+  <!-- 6. HASIL EVALUASI -->
+  <div id="screen-result" class="screen">
+    <div class="card">
+      <h2 style="color: var(--primary); font-family: 'Fredoka One';">HASIL EVALUASI BELAJAR</h2>
+      <div style="margin: 15px 0; line-height: 1.8; text-align: left;">
+        <p><b>Nama:</b> <span id="res-name">-</span></p>
+        <p><b>Kelas:</b> <span id="res-class">-</span></p>
+        <p><b>Jawaban Benar:</b> <span id="res-correct">0</span> dari <span id="res-total">10</span> soal</p>
+        <p><b>Nilai Akhir:</b> <span id="res-score" style="font-size: 2rem; color: var(--primary); font-weight: bold;">0</span></p>
+        <p><b>Predikat:</b> <span id="res-predicate" style="font-weight: bold;">-</span></p>
+      </div>
+      <div id="res-motivation" style="background: var(--bg-cream); padding: 15px; border-radius: 12px; margin-bottom: 15px; font-style: italic;"></div>
+      <button class="btn-main" onclick="sendResultToSheets()"><i class="fa-solid fa-paper-plane"></i> Simpan Ke Nilai Guru</button>
+      <button class="btn-main btn-secondary" onclick="showScreen('screen-menu')">Kembali ke Menu</button>
+    </div>
+  </div>
+
+  <!-- 7. FITUR GURU -->
+  <div id="screen-teacher" class="screen">
+    <div class="card">
+      <h2><i class="fa-solid fa-user-gear"></i> Halaman Dashboard Guru</h2>
+      <p style="margin-bottom: 15px;">Rekapitulasi Hasil Belajar Peserta Didik (Lokal)</p>
+      
+      <div style="overflow-x: auto;">
+        <table id="teacher-table">
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Nama</th>
+              <th>Kelas</th>
+              <th>Benar</th>
+              <th>Nilai</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Data diisi oleh JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <button class="btn-main" onclick="downloadCSV()"><i class="fa-solid fa-download"></i> Unduh Format CSV</button>
+        <button class="btn-main btn-secondary" onclick="showScreen('screen-menu')">Kembali ke Menu</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal Pop-up Feedback -->
+<div id="feedback-modal" class="modal">
+  <div class="modal-content">
+    <h2 id="modal-title" style="margin-bottom: 10px;">Pujian!</h2>
+    <p id="modal-msg" style="margin-bottom: 20px;"></p>
+    <button class="btn-main" onclick="closeModal()">Lanjut</button>
+  </div>
+</div>
+
+<script>
+  /* --- KONFIGURASI INTEGRASI GURU --- */
+  // Guru dapat mengganti URL di bawah ini sesuai Web App Spreadsheet & Google Docs resmi
+  const CONFIG = {
+    GOOGLE_SHEETS_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbxEXAMPLE_YOUR_DEPLOYED_SCRIPT_ID/exec",
+    GOOGLE_DOCS_URL: "https://docs.google.com/document/d/e/2PACX-1vEXAMPLE_DOC_ID/pub" // Kosongkan atau ganti URL valid
+  };
+
+  /* --- STATE APLIKASI --- */
+  let currentUser = { name: "", class: "" };
+  let currentMatIndex = 0;
+  let quizCurrentIndex = 0;
+  let quizScore = 0;
+  let quizAnswersCorrect = 0;
+  let isAudioPlaying = false;
+  let localResults = JSON.parse(localStorage.getItem('pai_results') || '[]');
+
+  /* --- DATA MATERI PEMBELAJARAN --- */
+  const materials = [
+    {
+      title: "A. Masa Kecil & Awal Kehidupan Rasulullah",
+      content: "Nabi Muhammad SAW lahir dalam keadaan yatim karena ayahnya, Abdullah, telah wafat. Beliau kemudian diasuh oleh ibundanya, Siti Aminah, dan disusukan kepada Halimah As-Sa'diyyah di desa yang udaranya sejuk. Pada usia 6 tahun, ibunda beliau wafat, lalu beliau diasuh oleh kakeknya yang sangat menyayanginya, Abdul Muthalib.",
+      reflection: "Pertanyaan Refleksi: Bagaimana sikap kita ketika kehilangan orang tersayang? Kita harus belajar sabar seperti Nabi Muhammad SAW."
+    },
+    {
+      title: "B. Bersama Paman Abu Thalib",
+      content: "Setelah kakeknya wafat saat Muhammad berusia 8 tahun, beliau diasuh oleh pamannya, Abu Thalib. Meskipun pamannya bukan orang kaya dan memiliki banyak anak, Abu Thalib sangat menyayangi Muhammad. Rasulullah remaja tidak pernah menyusahkan pamannya dan selalu membantu pekerjaan rumah.",
+      reflection: "Pertanyaan Refleksi: Sudahkah kamu membantu paman, bibi, atau orang tuamu di rumah hari ini?"
+    },
+    {
+      title: "C. Pengalaman Menggembala Kambing",
+      content: "Sejak usia remaja, Nabi Muhammad SAW memilih menggembala kambing milik penduduk Makkah. Dari pekerjaan menggembala kambing ini, Nabi belajar menjadi pribadi yang sangat sabar, menyayangi hewan, berani, dan bertanggung jawab melatih kepemimpinan.",
+      reflection: "Pertanyaan Refleksi: Mengapa menggembala kambing bisa melatih kesabaran? Karena hewan butuh dituntun dengan lembut dan sabar."
+    },
+    {
+      title: "D. Pengalaman Berdagang ke Negeri Syam",
+      content: "Pada usia 12 tahun, Nabi Muhammad diajak pamannya berdagang ke Negeri Syam. Di perjalanan, mereka bertemu rahib bernama Bahira yang melihat tanda-tanda kenabian pada diri beliau. Ketika dewasa muda, Nabi membawa barang dagangan milik Sayyidah Khadijah dengan sangat jujur dan tekun.",
+      reflection: "Pertanyaan Refleksi: Apa keuntungan dari bersikap rajin dan tekun bekerja sejak muda?"
+    },
+    {
+      title: "E. Kejujuran dan Sifat Amanah",
+      content: "Nabi Muhammad SAW terkenal sangat jujur dalam berdagang. Beliau tidak pernah mengurangi timbangan dan selalu memberitahukan kelebihan serta kekurangan barangnya. Karena kejujurannya yang luar biasa, penduduk Makkah memberinya gelar **Al-Amin**, yang artinya *Orang yang Dapat Dipercaya*.",
+      reflection: "Pertanyaan Refleksi: Mengapa kita harus selalu berkata jujur kepada teman dan guru?"
+    },
+    {
+      title: "F. Keteladanan Sehari-hari",
+      content: "Sifat mulia Nabi Muhammad SAW pada masa remaja yang wajib kita tiru: 1) Mandiri dan tidak pemalas, 2) Menjaga kehormatan diri dari perbuatan tidak baik, 3) Dikenal ramah dan suka membantu sesama.",
+      reflection: "Pertanyaan Refleksi: Sebutkan 1 sifat Nabi Muhammad pada masa remaja yang ingin kamu tiru mulai hari ini!"
+    }
+  ];
+
+  /* --- DATA PERMAINAN & KUIS --- */
+  const wordGameData = [
+    { word: "JUJUR", hint: "Sifat tidak pernah berbohong (Siddiq)" },
+    { word: "AMANAH", hint: "Sifat dapat dipercaya (Al-Amin)" },
+    { word: "DAGANG", hint: "Kegiatan Nabi bersama Pamannya ke Negeri Syam" },
+    { word: "SABAR", hint: "Sifat yang terlatih saat menggembala kambing" },
+    { word: "TANGGUNG JAWAB", hint: "Sikap menyelesaikan tugas dengan baik" }
+  ];
+  let wordGameIndex = 0;
+
+  const tfGameData = [
+    { statement: "Nabi Muhammad SAW sejak remaja sudah dikenal sebagai pemalas.", answer: false },
+    { statement: "Gelar Al-Amin artinya adalah orang yang dapat dipercaya.", answer: true },
+    { statement: "Nabi Muhammad diajak berdagang ke Syam oleh pamannya, Abu Thalib.", answer: true },
+    { statement: "Menggembala kambing melatih sifat sombong dan pemarah.", answer: false }
+  ];
+  let tfGameIndex = 0;
+
+  const quizQuestions = [
+    { q: "Gelar yang diberikan kepada Nabi Muhammad SAW karena kejujurannya adalah...", options: ["Al-Amin", "As-Siddiq", "Al-Faruq", "Saifullah"], answer: 0, explain: "Al-Amin artinya orang yang dapat dipercaya." },
+    { q: "Siapakah paman yang mengasuh Nabi Muhammad SAW setelah kakeknya wafat?", options: ["Abu Lahab", "Abu Thalib", "Hamzah", "Abbas"], answer: 1, explain: "Abu Thalib mengasuh dan melindungi Nabi Muhammad sejak usia 8 tahun." },
+    { q: "Pekerjaan yang dilakukan Nabi Muhammad SAW pada masa remaja untuk melatih kesabaran adalah...", options: ["Nelayan", "Menggembala kambing", "Petani padi", "Tukang kayu"], answer: 1, explain: "Menggembala kambing melatih kepemimpinan dan kesabaran." },
+    { q: "Ke kota/negeri manakah Nabi Muhammad pertama kali diajak berdagang?", options: ["Mesir", "Yaman", "Syam", "Madinah"], answer: 2, explain: "Beliau pergi berdagang ke Negeri Syam bersama pamannya." },
+    { q: "Peta sifat mulia Nabi Muhammad SAW saat berdagang adalah...", options: ["Mengurangi timbangan", "Menyembunyikan cacat barang", "Jujur dan ramah", "Mengambil untung sangat mahal"], answer: 2, explain: "Nabi selalu jujur memberitahu kondisi barang dagangannya." },
+    { q: "Siapakah nama pemilik barang dagangan yang dipercayakan kepada Nabi Muhammad saat dewasa muda?", options: ["Khadijah binti Khuwailid", "Aisyah", "Fatimah", "Halimah"], answer: 0, explain: "Sayyidah Khadijah mempercayakan barang dagangannya karena kejujuran Nabi." },
+    { q: "Berapa usia Nabi Muhammad SAW ketika ibundanya (Siti Aminah) wafat?", options: ["2 tahun", "6 tahun", "12 tahun", "25 tahun"], answer: 1, explain: "Ibunda beliau wafat saat Nabi berusia 6 tahun." },
+    { q: "Rahib yang melihat tanda-tanda kenabian pada diri Nabi Muhammad remaja bernama...", options: ["Waraqah", "Bahira", "Musailamah", "Buhaira"], answer: 1, explain: "Rahib Bahira mengenali tanda kenabian pada Nabi saat perjalanan ke Syam." },
+    { q: "Apa arti dari sifat Amanah?", options: ["Pemberani", "Dapat dipercaya", "Cerdas", "Pengasih"], answer: 1, explain: "Amanah berarti dapat dipercaya menjaga tugas." },
+    { q: "Sikap keteladanan Nabi Muhammad yang bisa kita terapkan di sekolah adalah...", options: ["Tidak mengerjakan PR", "Mencontek saat ujian", "Jujur saat mengerjakan tes", "Acuh pada teman"], answer: 2, explain: "Mencontek dilarang karena bertentangan dengan sifat jujur Nabi." }
+  ];
+
+  /* --- NAVIGASI LAYAR --- */
+  function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+    document.getElementById('nav-home').style.display = (screenId === 'screen-welcome') ? 'none' : 'block';
+  }
+
+  function startLearning() {
+    const name = document.getElementById('student-name').value.trim();
+    if (!name) {
+      alert("Halo Sahabat Cilik, isi nama kamu dulu ya!");
+      return;
+    }
+    currentUser.name = name;
+    currentUser.class = document.getElementById('student-class').value;
+    document.getElementById('welcome-user').innerText = `Selamat Datang, ${currentUser.name}!`;
+    showScreen('screen-menu');
+  }
+
+  /* --- MATERI PEMBELAJARAN --- */
+  function loadMaterial(index) {
+    currentMatIndex = index;
+    const mat = materials[index];
+    document.getElementById('mat-title').innerText = mat.title;
+    document.getElementById('mat-content').innerHTML = `<p>${mat.content}</p>`;
+    document.getElementById('mat-reflection').innerText = mat.reflection;
+  }
+  function nextMaterial() {
+    if (currentMatIndex < materials.length - 1) {
+      loadMaterial(currentMatIndex + 1);
+    } else {
+      showModal("MasyaAllah!", "Kamu telah menyelesaikan semua cerita materi. Sekarang yuk coba permainannya!");
+      showScreen('screen-games');
+    }
+  }
+  function prevMaterial() {
+    if (currentMatIndex > 0) {
+      loadMaterial(currentMatIndex - 1);
+    } else {
+      showScreen('screen-menu');
+    }
+  }
+
+  /* --- GAME 1: SUSUN KATA --- */
+  function startWordGame() {
+    wordGameIndex = 0;
+    loadWordGame();
+    showScreen('screen-game-word');
+  }
+  function loadWordGame() {
+    const item = wordGameData[wordGameIndex];
+    document.getElementById('word-hint').innerText = "Petunjuk: " + item.hint;
+    // Scramble word
+    let scrambled = item.word.split('').sort(() => Math.random() - 0.5).join(' ');
+    document.getElementById('word-scrambled').innerText = scrambled;
+    document.getElementById('word-input').value = "";
+  }
+  function checkWordGame() {
+    const ans = document.getElementById('word-input').value.trim().toUpperCase();
+    if (ans === wordGameData[wordGameIndex].word) {
+      playAudioEffect(true);
+      showModal("Hebat!", "Jawabanmu Benar! Kata yang tersusun adalah " + ans);
+      wordGameIndex++;
+      if (wordGameIndex < wordGameData.length) {
+        loadWordGame();
+      } else {
+        showModal("Luar Biasa!", "Kamu berhasil menyelesaikan Game Susun Kata!");
+        showScreen('screen-games');
+      }
+    } else {
+      playAudioEffect(false);
+      showModal("Coba Lagi!", "Yuk diperiksa lagi susunan hurufnya.");
+    }
+  }
+
+  /* --- GAME 2: BENAR ATAU SALAH --- */
+  function startTrueFalseGame() {
+    tfGameIndex = 0;
+    loadTFGame();
+    showScreen('screen-game-tf');
+  }
+  function loadTFGame() {
+    document.getElementById('tf-statement').innerText = `"${tfGameData[tfGameIndex].statement}"`;
+  }
+  function checkTFGame(userChoice) {
+    if (userChoice === tfGameData[tfGameIndex].answer) {
+      playAudioEffect(true);
+      showModal("Tepat Sekali!", "Jawabanmu BENAR!");
+    } else {
+      playAudioEffect(false);
+      showModal("Kurang Tepat!", "Tetap semangat, pelajari lagi materinya ya!");
+    }
+    tfGameIndex++;
+    if (tfGameIndex < tfGameData.length) {
+      loadTFGame();
+    } else {
+      showModal("Selamat!", "Kamu telah menyelesaikan Game Benar atau Salah!");
+      showScreen('screen-games');
+    }
+  }
+
+  /* --- KUIS INTERAKTIF --- */
+  function startQuiz() {
+    quizCurrentIndex = 0;
+    quizScore = 0;
+    quizAnswersCorrect = 0;
+    // Acak soal
+    quizQuestions.sort(() => Math.random() - 0.5);
+    loadQuizQuestion();
+    showScreen('screen-quiz');
+  }
+  function loadQuizQuestion() {
+    const q = quizQuestions[quizCurrentIndex];
+    document.getElementById('quiz-progress').innerText = `Soal ${quizCurrentIndex + 1} / ${quizQuestions.length}`;
+    document.getElementById('quiz-score-live').innerText = `Skor: ${quizScore}`;
+    document.getElementById('quiz-question').innerText = q.q;
+    
+    const container = document.getElementById('quiz-options');
+    container.innerHTML = "";
+    q.options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.innerText = `${String.fromCharCode(65 + idx)}. ${opt}`;
+      btn.onclick = () => selectQuizAnswer(idx);
+      container.appendChild(btn);
+    });
+  }
+  function selectQuizAnswer(selectedIndex) {
+    const q = quizQuestions[quizCurrentIndex];
+    if (selectedIndex === q.answer) {
+      playAudioEffect(true);
+      quizScore += 10;
+      quizAnswersCorrect++;
+      showModal("Bintang 5! ⭐", "Jawaban Benar! " + q.explain);
+    } else {
+      playAudioEffect(false);
+      showModal("Yuk Belajar Lagi!", "Jawaban kurang tepat. Pembahasan: " + q.explain);
+    }
+    quizCurrentIndex++;
+    if (quizCurrentIndex < quizQuestions.length) {
+      loadQuizQuestion();
+    } else {
+      showQuizResult();
+    }
+  }
+
+  /* --- HASIL EVALUASI --- */
+  function showQuizResult() {
+    const finalScore = Math.round((quizAnswersCorrect / quizQuestions.length) * 100);
+    document.getElementById('res-name').innerText = currentUser.name;
+    document.getElementById('res-class').innerText = currentUser.class;
+    document.getElementById('res-correct').innerText = quizAnswersCorrect;
+    document.getElementById('res-total').innerText = quizQuestions.length;
+    document.getElementById('res-score').innerText = finalScore;
+
+    let predicate = "";
+    let motivation = "";
+    if (finalScore >= 85) {
+      predicate = "Sangat Baik (Mumtaz)";
+      motivation = "MasyaAllah! Kamu luar biasa meneladani sejarah Rasulullah!";
+    } else if (finalScore >= 70) {
+      predicate = "Baik (Jayyid)";
+      motivation = "Alhamdulillah! Hasil yang bagus, tingkatkan terus ya!";
+    } else {
+      predicate = "Perlu Belajar Lagi";
+      motivation = "Jangan berkecil hati, yuk baca lagi ceritanya dan coba kuis lagi!";
+    }
+    document.getElementById('res-predicate').innerText = predicate;
+    document.getElementById('res-motivation').innerText = motivation;
+
+    // Simpan ke memori lokal untuk dashboard guru
+    const resultData = {
+      date: new Date().toLocaleDateString('id-ID'),
+      name: currentUser.name,
+      class: currentUser.class,
+      correct: quizAnswersCorrect,
+      score: finalScore
+    };
+    localResults.push(resultData);
+    localStorage.setItem('pai_results', JSON.stringify(localResults));
+    updateTeacherTable();
+
+    showScreen('screen-result');
+  }
+
+  /* --- GURU & INTEGRASI SPREADSHEET --- */
+  function sendResultToSheets() {
+    const finalScore = Math.round((quizAnswersCorrect / quizQuestions.length) * 100);
+    const payload = {
+      nama: currentUser.name,
+      kelas: currentUser.class,
+      benar: quizAnswersCorrect,
+      total: quizQuestions.length,
+      nilai: finalScore,
+      tanggal: new Date().toLocaleString('id-ID')
+    };
+
+    if (CONFIG.GOOGLE_SHEETS_WEBAPP_URL.includes("EXAMPLE")) {
+      alert("Pengiriman Gagal: Guru belum mengonfigurasi URL Web App Google Apps Script di kode HTML.");
+      return;
+    }
+
+    fetch(CONFIG.GOOGLE_SHEETS_WEBAPP_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(() => {
+      alert("Alhamdulillah! Nilai kamu berhasil dikirim ke Google Spreadsheet Guru.");
+    }).catch(err => {
+      alert("Terjadi kendala jaringan saat mengirim nilai.");
+    });
+  }
+
+  function updateTeacherTable() {
+    const tbody = document.querySelector('#teacher-table tbody');
+    tbody.innerHTML = "";
+    localResults.forEach(r => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${r.date}</td><td>${r.name}</td><td>${r.class}</td><td>${r.correct}</td><td><b>${r.score}</b></td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function downloadCSV() {
+    if (localResults.length === 0) {
+      alert("Belum ada data nilai peserta didik.");
+      return;
+    }
+    let csv = "Tanggal,Nama,Kelas,Jawaban Benar,Nilai Akhir\n";
+    localResults.forEach(r => {
+      csv += `"${r.date}","${r.name}","${r.class}",${r.correct},${r.score}\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Rekap_Nilai_PAI_Kelas3_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  }
+
+  function openGoogleDocs() {
+    if (CONFIG.GOOGLE_DOCS_URL.includes("EXAMPLE") || !CONFIG.GOOGLE_DOCS_URL) {
+      alert("Fitur Google Docs belum dihubungkan oleh Guru (URL belum diatur).");
+    } else {
+      window.open(CONFIG.GOOGLE_DOCS_URL, '_blank');
+    }
+  }
+
+  /* --- UTILITY (MODAL & AUDIO) --- */
+  function showModal(title, msg) {
+    document.getElementById('modal-title').innerText = title;
+    document.getElementById('modal-msg').innerText = msg;
+    document.getElementById('feedback-modal').style.display = 'flex';
+  }
+  function closeModal() {
+    document.getElementById('feedback-modal').style.display = 'none';
+  }
+  function toggleAudio() {
+    isAudioPlaying = !isAudioPlaying;
+    document.getElementById('audio-icon').className = isAudioPlaying ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark";
+  }
+  function playAudioEffect(isSuccess) {
+    // Web Audio API sintesis suara sederhana tanpa file eksternal
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.value = isSuccess ? 523.25 : 220; // C5 or A3
+      osc.start();
+      gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.3);
+      osc.stop(ctx.currentTime + 0.3);
+    } catch(e){}
+  }
+
+  // Inisialisasi awal
+  loadMaterial(0);
+  updateTeacherTable();
+</script>
+</body>
+</html>
